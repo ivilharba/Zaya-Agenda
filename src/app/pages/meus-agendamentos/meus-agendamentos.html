@@ -1,0 +1,61 @@
+<h2>Meus Agendamentos</h2>
+
+
+
+<div *ngIf="service.agendamentos().length === 0">
+
+  Nenhum agendamento ainda.
+
+</div>
+
+
+
+<div class="lista">
+
+
+
+  <div
+
+    class="card"
+
+    *ngFor="let item of service.agendamentos(); let i = index"
+
+  >
+
+
+
+    <h3>{{ item.nome }}</h3>
+
+
+
+    <p><b>Telefone:</b> {{ item.telefone }}</p>
+
+    <p><b>Serviço:</b> {{ item.servico }}</p>
+
+    <p><b>Data:</b> {{ item.data }}</p>
+
+    <p><b>Horário:</b> {{ item.horario }}</p>
+
+
+
+    <p *ngIf="item.observacoes">
+
+      <b>Observações:</b> {{ item.observacoes }}
+
+    </p>
+
+
+
+    <button (click)="remover(i)">
+
+      Excluir
+
+    </button>
+
+
+
+  </div>
+
+
+
+</div>
